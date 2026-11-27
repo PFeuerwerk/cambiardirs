@@ -13,10 +13,10 @@ import shutil
 import stat
 import uuid
 
-# DIR_A = Path("G:/")
-# DIR_B = Path("J:/")
-DIR_A = Path(r"G:\SyncTest")
-DIR_B = Path(r"J:\SyncTest")
+DIR_A = Path("G:")
+DIR_B = Path("J:")
+# DIR_A = Path(r"G:\SyncTest")
+# DIR_B = Path(r"J:\SyncTest")
 SKIP_DIRS = {
     "node_modules",
     ".venv",

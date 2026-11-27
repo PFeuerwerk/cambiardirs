@@ -1,0 +1,130 @@
+{
+  "timestamp": "2026-11-26T17:50:54",
+  "sync_script": "F:\\scripts\\python\\compareDirs\\sync_dirs.py",
+  "roots": [
+    "G:\\SyncTest\\_validation_20261126_175053_5c956d",
+    "J:\\SyncTest\\_validation_20261126_175053_5c956d"
+  ],
+  "results": [
+    {
+      "test": "G to J: missing file copied with identical SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "J to G: missing file copied with identical SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No overwrite: G conflict remains VERSION G",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No overwrite: J conflict remains VERSION J",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Nested directory created and file hash matches",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "200-character filename copied accurately",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Large binary file copied with matching SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Read-only file copied with matching SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Read-only attribute preserved on destination",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Temporary .sync-*.tmp excluded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Legacy *.sync-tmp excluded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "node_modules excluded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Windows system directory excluded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No temporary files left by these test runs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "Repeated run copies zero files",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "No errors reported in any phase",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "runs": [
+    {
+      "phase": "Phase 1 — Basic bidirectional sync",
+      "statistics": {
+        "copied": 2,
+        "dirs_created": 0,
+        "skipped": 1,
+        "errors": 0
+      },
+      "console": "\nSYNC G:\\SyncTest\\_validation_20261126_175053_5c956d -> J:\\SyncTest\\_validation_20261126_175053_5c956d\nCOPIED: G:\\SyncTest\\_validation_20261126_175053_5c956d\\only_G.txt -> J:\\SyncTest\\_validation_20261126_175053_5c956d\\only_G.txt\n\nSYNC J:\\SyncTest\\_validation_20261126_175053_5c956d -> G:\\SyncTest\\_validation_20261126_175053_5c956d\nCOPIED: J:\\SyncTest\\_validation_20261126_175053_5c956d\\only_J.txt -> G:\\SyncTest\\_validation_20261126_175053_5c956d\\only_J.txt\n\nSUMMARY: {'copied': 2, 'dirs_created': 0, 'skipped': 1, 'errors': 0}\nError log: F:\\scripts\\python\\compareDirs\\sync_errors.log\n"
+    },
+    {
+      "phase": "Phase 2 — Conflicts, nested, long name, large, read-only, exclusions",
+      "statistics": {
+        "copied": 4,
+        "dirs_created": 2,
+        "skipped": 11,
+        "errors": 0
+      },
+      "console": "\nSYNC G:\\SyncTest\\_validation_20261126_175053_5c956d -> J:\\SyncTest\\_validation_20261126_175053_5c956d\nCOPIED: G:\\SyncTest\\_validation_20261126_175053_5c956d\\LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL.txt -> J:\\SyncTest\\_validation_20261126_175053_5c956d\\LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL.txt\nCOPIED: G:\\SyncTest\\_validation_20261126_175053_5c956d\\readonly.txt -> J:\\SyncTest\\_validation_20261126_175053_5c956d\\readonly.txt\nCREATED DIR: J:\\SyncTest\\_validation_20261126_175053_5c956d\\nested\nCREATED DIR: J:\\SyncTest\\_validation_20261126_175053_5c956d\\nested\\deep\nCOPIED: G:\\SyncTest\\_validation_20261126_175053_5c956d\\nested\\deep\\sample.txt -> J:\\SyncTest\\_validation_20261126_175053_5c956d\\nested\\deep\\sample.txt\n\nSYNC J:\\SyncTest\\_validation_20261126_175053_5c956d -> G:\\SyncTest\\_validation_20261126_175053_5c956d\nCOPIED: J:\\SyncTest\\_validation_20261126_175053_5c956d\\large_binary.bin -> G:\\SyncTest\\_validation_20261126_175053_5c956d\\large_binary.bin\n\nSUMMARY: {'copied': 4, 'dirs_created': 2, 'skipped': 11, 'errors': 0}\nError log: F:\\scripts\\python\\compareDirs\\sync_errors.log\n"
+    },
+    {
+      "phase": "Phase 3 — Idempotence: repeat without changes",
+      "statistics": {
+        "copied": 0,
+        "dirs_created": 0,
+        "skipped": 16,
+        "errors": 0
+      },
+      "console": "\nSYNC G:\\SyncTest\\_validation_20261126_175053_5c956d -> J:\\SyncTest\\_validation_20261126_175053_5c956d\n\nSYNC J:\\SyncTest\\_validation_20261126_175053_5c956d -> G:\\SyncTest\\_validation_20261126_175053_5c956d\n\nSUMMARY: {'copied': 0, 'dirs_created': 0, 'skipped': 16, 'errors': 0}\nError log: F:\\scripts\\python\\compareDirs\\sync_errors.log\n"
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "important_limitations": [
+    "Tests prove behavior for the selected cases only, not whole-drive reliability.",
+    "The test suite does not delete the test directories.",
+    "This is missing-file sync, not identical-content conflict resolution.",
+    "A verified independent backup and a restore drill are still recommended."
+  ]
+}
