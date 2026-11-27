@@ -11,8 +11,8 @@ import os
 from pathlib import Path
 
 
-dir1 = "G:\Eventos"
-dir2 = "E:\Eventos"
+dir1 = "G:\RedHat"
+dir2 = "J:\RedHat"
 i1 = dir1[:1]
 i2 = dir2[:1]
 

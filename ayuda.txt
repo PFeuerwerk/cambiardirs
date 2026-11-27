@@ -1,0 +1,41 @@
+How to run
+Save the new file in F:\scripts\python\compareDirs\ and execute:
+& C:\python314\python.exe F:\scripts\python\compareDirs\sync_dirs_safe.py
+
+================
+To do a Test:
+1. Command to run all tests
+Place test_sync_dirs.py in:
+
+F:\scripts\python\compareDirs\
+
+Then execute this command in PowerShell:
+& C:\python314\python.exe F:\scripts\python\compareDirs\test_sync_dirs.py
+
+Run this in PowerShell:
+Set-Content "G:\SyncTest\readonly.txt" "Read-only test"
+(Get-Item "G:\SyncTest\readonly.txt").IsReadOnly = $true
+
+Set-Content "G:\SyncTest\readonly.txt" "Read-only test"
+
+(Get-Item "G:\SyncTest\readonly.txt").IsReadOnly = $true
+
+  git config --global user.email "pfeuerwerk@gmail.com"
+  git config --global user.name "Rene Fischer"
+
+& C:\python314\python.exe F:\scripts\python\compareDirs\sync_dirs.py
+
+Get-FileHash "G:\SyncTest\readonly.txt" -Algorithm SHA256
+Get-FileHash "J:\SyncTest\readonly.txt" -Algorithm SHA256
+
+(Get-Item "J:\SyncTest\readonly.txt").IsReadOnly
+=====================
+& c:\python314\python.exe f:/scripts/python/compareDirs/sync_dirs.py
+
+• & (El operador de ejecución): Este símbolo le dice a la terminal (especialmente en PowerShell) que lo que viene a continuación es un programa externo o un ejecutable que debe arrancar de inmediato.
+
+• c:\python314\python.exe (El motor de Python): Es la ruta absoluta en tu disco duro donde está instalado el intérprete de Python (en tu caso, la versión 3.14 [2026]). Indica qué programa va a leer y procesar el código.
+
+• f:/scripts/python/compareDirs/sync_dirs.py (Tu script): Es la ubicación exacta de tu archivo de código. Le está diciendo a Python: "Oye, abre este archivo específico y ejecuta las instrucciones que tiene dentro".
+
+En resumen, la línea significa: "Usa el instalador de Python de la versión 3.14 (en el disco C) para ejecutar el script de sincronización de directorios llamado sync_dirs.py (en el disco F)".
